@@ -76,7 +76,6 @@ input.bad{border-color:var(--bad)}
 @media print{body{display:none!important}}
 #exam{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body.tutup #exam{visibility:hidden}
-#wm{position:fixed;left:-50%;top:-50%;width:200%;height:200%;z-index:5;pointer-events:none;overflow:hidden;opacity:.09;font-weight:700;font-size:16px;color:#000;line-height:70px;transform:rotate(-25deg);white-space:pre-wrap;word-break:break-all}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--bad);color:#fff;padding:10px 16px;border-radius:8px;z-index:20;font-size:14px;font-weight:600;max-width:90%;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 
 /* ===== Header: logo ===== */
@@ -235,7 +234,7 @@ body.tutup #exam{visibility:hidden}
 
 <script>
 // Alamat web app Apps Script (hasil Deploy). Halaman ini bisa di-host di GitHub Pages.
-var API_URL = 'https://script.google.com/macros/s/AKfycbwFf-O0XTwMWnS5oiyuKQaXfBH9M7H14bS-PLY7K2Fu1uECFpaIHzMZelukXnbgxGeg/exec';
+var API_URL = 'https://script.google.com/macros/s/AKfycbwIwjMMcaCzMf6uWRg5VsP_nkwz9no2c7YBoA9U2NGjwBAlLzH4D8vg73039G17TVDO/exec';
 
 try{ fetch(API_URL, { mode: 'no-cors' }); }catch(e){}   // bangunkan server Apps Script sebelum peserta login
 
@@ -341,15 +340,6 @@ document.addEventListener('visibilitychange', function(){ if(!document.hidden) k
 
 // ===== Pembatasan screenshot, salin, cetak (dicatat, tanpa auto-submit) =====
 // Catatan: screenshot lewat tombol fisik HP, rekam layar, dan foto layar dengan kamera tidak bisa dideteksi browser.
-// Watermark nama di layar membuat bocoran bisa dilacak ke pesertanya.
-function pasangWM(){
-  if(!S) return;
-  var w = $('wm');
-  if(!w){ w = document.createElement('div'); w.id = 'wm'; w.setAttribute('aria-hidden', 'true'); document.body.appendChild(w); }
-  var t = (S.nama || '') + ' · ' + String(S.token || '').slice(-6) + '      ';
-  w.textContent = new Array(260).join(t);
-}
-function hapusWM(){ var w = $('wm'); if(w) w.remove(); }
 
 var toastId = null, tutupId = null;
 function toast(m){
@@ -460,7 +450,6 @@ function mulai(){
   // Cadangan: tutup ujian tepat saat waktu habis walau interval tertahan browser.
   setTimeout(function(){ if(!sent) tick(); }, Math.max(0, S.end - Date.now()) + 300);
   setTimeout(function(){ armed = true; }, 2000);
-  pasangWM();
   kirimAntrian();   // kirim jawaban yang belum sempat terkirim sebelum refresh
   imgRun = false; pramuat();
   kunciLayar();
@@ -664,7 +653,7 @@ window.addEventListener('pagehide', function(){ simpanLokal(); });
 
 function muter(b){ $('loading').hidden = !b; }
 function tampilKirim(alasan){
-  clearInterval(timerId); clearInterval(autoId); lepasLayar(); hapusWM();
+  clearInterval(timerId); clearInterval(autoId); lepasLayar();
   window.onbeforeunload = null;
   $('confirm').hidden = true;
   $('timer').hidden = true;
